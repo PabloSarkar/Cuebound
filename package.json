@@ -1,7 +1,7 @@
 {
   "name": "cuebound",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CUEBOUND — a roguelite deckbuilder built on 2D top-down pool. Phase 1 MVP.",
   "type": "module",
   "scripts": {

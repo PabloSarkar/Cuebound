@@ -3,8 +3,8 @@ import { H, W } from './config';
 import { BootScene } from './scenes/BootScene';
 import { DuelScene } from './scenes/DuelScene';
 import { GameOverScene } from './scenes/GameOverScene';
+import { MenuScene } from './scenes/MenuScene';
 import { ShopScene } from './scenes/ShopScene';
-import { TitleScene } from './scenes/TitleScene';
 
 new Phaser.Game({
   type: Phaser.AUTO,
@@ -12,6 +12,7 @@ new Phaser.Game({
   width: W,
   height: H,
   backgroundColor: '#14121a',
+  antialias: true,
   physics: {
     default: 'matter',
     matter: {
@@ -24,5 +25,5 @@ new Phaser.Game({
     mode: Phaser.Scale.FIT,
     autoCenter: Phaser.Scale.CENTER_BOTH
   },
-  scene: [BootScene, TitleScene, DuelScene, ShopScene, GameOverScene]
+  scene: [BootScene, MenuScene, DuelScene, ShopScene, GameOverScene]
 });

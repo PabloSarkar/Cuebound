@@ -1,5 +1,5 @@
-/** Starter ball roster (spec §8). Sharpshooter/Spinner effects unlock with
- *  called shots / spin in Phase 2; in Phase 1 they play as plain values. */
+/** Starter ball roster (spec §8). Sharpshooter and Spinner come alive in
+ *  Phase 2 via called shots and the spin resource. */
 
 export interface BallSpec {
   id: string;
@@ -72,7 +72,7 @@ export const ROSTER: BallSpec[] = [
     base: 7,
     color: 0xff7847,
     accent: 0xffc7ab,
-    desc: 'A steady hand. (Called shots arrive in Phase 2.)',
+    desc: '+0.5 Mult when it lands a called shot.',
     price: 5
   },
   {
@@ -81,12 +81,27 @@ export const ROSTER: BallSpec[] = [
     base: 6,
     color: 0x9c5bff,
     accent: 0xdcc6ff,
-    desc: 'Loves english. (Spin arrives in Phase 2.)',
+    desc: '+0.5 Mult if potted with any spin applied.',
     price: 5
   }
 ];
 
+/** Bonus ball conjured by Echo Rails — never sold, never kept between duels. */
+export const ECHO_SPEC: BallSpec = {
+  id: 'echo',
+  name: 'Echo',
+  base: 10,
+  color: 0xf2eee3,
+  accent: 0x3fe0d0,
+  desc: 'A ghost of a banked shot. Base 10.',
+  price: 0
+};
+
+/** Pool the Magpie's defeat reward draws from. */
+export const RARE_POOL = ['comet', 'anchor', 'multiplier'];
+
 export function specById(id: string): BallSpec {
+  if (id === 'echo') return ECHO_SPEC;
   const s = ROSTER.find((b) => b.id === id);
   if (!s) throw new Error(`unknown ball id: ${id}`);
   return s;

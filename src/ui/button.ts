@@ -45,6 +45,7 @@ export function textButton(
   );
   container.on('pointerover', () => {
     if (!enabled) return;
+    snd.hover();
     draw(0.5);
     scene.tweens.add({ targets: container, scale: 1.05, duration: 90 });
   });
